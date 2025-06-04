@@ -1,3 +1,10 @@
+
+# client
+cd client
+npm install
+npm start
+(install Node.js first if cannot run)
+
 # MBB
 
 
