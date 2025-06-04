@@ -1,0 +1,9 @@
+/* client/src/index.css */
+
+/* A simple global reset and font setup */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f2f2f2;
+  }
+  
