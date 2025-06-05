@@ -1,11 +1,79 @@
 // client/src/components/UploadPage.js
 
-import React from "react";
+// import React from "react";
+
+// export default function UploadPage() {
+//   return (
+//     <div style={{ textAlign: "center", marginTop: "40px" }}>
+//       <h2>Upload Page (stub)</h2>
+//     </div>
+//   );
+// }
+
+// client/src/components/UploadPage.js
+
+import React, { useState } from "react";
+// If you add an uploadFiles() function in api.js, import it here.
+// For now, we’ll simulate uploading by showing a “success” message.
+import { getCurrentUserToken } from "../utils/auth";
 
 export default function UploadPage() {
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const handleFileChange = (e) => {
+    setSelectedFiles(Array.from(e.target.files));
+    setMessage("");
+    setError("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setMessage("");
+
+    if (!selectedFiles.length) {
+      setError("Please select at least one file.");
+      return;
+    }
+
+    try {
+      // Example: If you add a real uploadFiles() stub later:
+      // await uploadFiles(selectedFiles);
+      // For now, we’ll just pretend:
+      await new Promise((r) => setTimeout(r, 1000));
+
+      setMessage(`Successfully “uploaded” ${selectedFiles.length} file(s)!`);
+      setSelectedFiles([]);
+      // Clear the file input
+      e.target.reset();
+    } catch (err) {
+      setError("Upload failed: " + (err.message || "Unknown error"));
+    }
+  };
+
   return (
-    <div style={{ textAlign: "center", marginTop: "40px" }}>
-      <h2>Upload Page (stub)</h2>
+    <div style={{ maxWidth: 500, margin: "50px auto" }}>
+      <h2>Upload Images</h2>
+
+      {error && <p style={{ color: "red" }}>{error}</p>}
+      {message && <p style={{ color: "green" }}>{message}</p>}
+
+      <form onSubmit={handleSubmit}>
+        <div style={{ marginBottom: 20 }}>
+          <input
+            type="file"
+            multiple
+            accept="image/*"
+            onChange={handleFileChange}
+          />
+        </div>
+        <button type="submit" style={{ width: "100%" }}>
+          Upload
+        </button>
+      </form>
     </div>
   );
 }
+
