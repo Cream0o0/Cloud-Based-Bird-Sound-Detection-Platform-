@@ -1,0 +1,41 @@
+// client/src/App.js
+
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import AuthWrapper from "./components/AuthWrapper";
+import SignIn from "./components/SignIn";
+import SignUp from "./components/SignUp";
+import Home from "./components/Home";
+import UploadPage from "./components/UploadPage";
+import SearchPage from "./components/SearchPage";
+import FullImagePage from "./components/FullImagePage";
+import ModifyTagsPage from "./components/ModifyTagsPage";
+import DeleteFilesPage from "./components/DeleteFilesPage";
+import SubscribePage from "./components/SubscribePage";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {/* Public routes */}
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+
+        {/* Protected routes via AuthWrapper */}
+        <Route element={<AuthWrapper />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/upload" element={<UploadPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/fullimage" element={<FullImagePage />} />
+          <Route path="/modify-tags" element={<ModifyTagsPage />} />
+          <Route path="/delete-files" element={<DeleteFilesPage />} />
+          <Route path="/subscribe" element={<SubscribePage />} />
+        </Route>
+
+        {/* Catch-all */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

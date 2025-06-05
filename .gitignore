@@ -1,0 +1,12 @@
+# Ignore macOS Finder “.DS_Store” in any folder
+**/.DS_Store
+
+# Ignore node_modules in any subfolder (e.g. client/node_modules)
+**/node_modules/
+
+# Ignore React build output
+**/build/
+
+# Ignore npm log files
+npm-debug.log*
+yarn-debug.log*

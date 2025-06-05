@@ -1,0 +1,11 @@
+# Ignore dependencies folder
+node_modules/
+
+# Ignore build output
+build/
+
+# macOS trash files
+.DS_Store
+
+# npm debug logs
+npm-debug.log*
