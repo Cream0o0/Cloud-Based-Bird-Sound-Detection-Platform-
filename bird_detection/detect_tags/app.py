@@ -101,7 +101,10 @@ def lambda_handler(event, context):
             "file_type": file_type,
             "s3_url": f"s3://{bucket}/{key}",
             "tags": tag_list,
-            "thumbnail_url": "",  # will update later
+            "thumbnail_url": (
+                f"https://birdtag-manage-thumbnails.s3.amazonaws.com/thumbnails/{key.split('/')[-1]}"
+                if file_type == "image" else ""
+            ),
             "uploaded_by": uploaded_by,
             "upload_time": datetime.utcnow().isoformat()
         }
