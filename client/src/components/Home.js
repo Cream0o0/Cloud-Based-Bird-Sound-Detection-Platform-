@@ -1,23 +1,9 @@
-// client/src/components/Home.js
-
-// import React from "react";
-
-// export default function Home() {
-//   return (
-//     <div style={{ textAlign: "center", marginTop: "40px" }}>
-//       <h2>Home Page (stub) – Welcome!</h2>
-//     </div>
-//   );
-// }
-
-
-
-// client/src/components/Home.js
-
 import React from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "react-oidc-context";
 
 export default function Home() {
+  const auth = useAuth();
   return (
     <div style={{ maxWidth: 600, margin: "50px auto", textAlign: "center" }}>
       <h2>Welcome to BirdTag!</h2>
@@ -44,7 +30,16 @@ export default function Home() {
           <br />
           <small>(You’ll need to pass a `?thumbnailURL=` query param.)</small>
         </li>
+        <li style={{ margin: 10 }}>
+          <button onClick={() => auth.signinRedirect()}>Sign in</button>
+        </li>
       </ul>
+      <div style={{ textAlign: 'center'}}>
+        <pre> Hello: {auth.user?.profile.email} </pre>
+        <pre> ID Token: {auth.user?.id_token} </pre>
+        <pre> Access Token: {auth.user?.access_token} </pre>
+        <pre> Refresh Token: {auth.user?.refresh_token} </pre>
+      </div>
     </div>
   );
 }

@@ -144,6 +144,7 @@ import FullImagePage from "./components/FullImagePage";
 import ModifyTagsPage from "./components/ModifyTagsPage";
 import DeleteFilesPage from "./components/DeleteFilesPage";
 import SubscribePage from "./components/SubscribePage";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   return (
@@ -155,7 +156,14 @@ export default function App() {
 
         {/* Main routes (no AuthWrapper) */}
         <Route path="/" element={<Home />} />
-        <Route path="/upload" element={<UploadPage />} />
+        <Route
+          path="/upload"
+          element={
+            <ProtectedRoute>
+              <UploadPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/fullimage" element={<FullImagePage />} />
         <Route path="/modify-tags" element={<ModifyTagsPage />} />
