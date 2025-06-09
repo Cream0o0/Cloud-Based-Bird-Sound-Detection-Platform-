@@ -18,7 +18,6 @@ dynamodb = boto3.resource("dynamodb")
 # DynamoDB table name (set via Lambda env variable)
 TABLE_NAME = os.environ.get("BIRDTAG_TABLE", "birdtag-media-metadata")
 
-
 def split_signal(samples, sample_rate, sig_length, overlap):
     hop_size = int((sig_length - overlap) * sample_rate)
     win_size = int(sig_length * sample_rate)
@@ -29,7 +28,6 @@ def split_signal(samples, sample_rate, sig_length, overlap):
         segments.append(samples[start:end])
 
     return segments
-
 
 def run_detection(audio_path):
     config.MODEL_PATH = os.path.join(SCRIPT_DIR, "labels", "BirdNET_GLOBAL_6K_V2.4_Model_FP16.tflite")
@@ -73,7 +71,6 @@ def run_detection(audio_path):
 
     return results
 
-
 def handler(event, context):
     print("Received event:", json.dumps(event))
 
@@ -92,22 +89,23 @@ def handler(event, context):
             print(f"Downloaded file: {key}")
             tags = run_detection(temp_audio.name)
 
-        # Metadata
-        file_id = str(uuid.uuid4())
-        file_name = key
-        file_type = "audio"
-        s3_url = f"s3://{bucket}/{key}"
-        upload_time = datetime.utcnow().isoformat()
-        uploaded_by = "test_user@gmail.com"  # Replace with real user in prod
+        # Try to get uploaded_by from S3 metadata
+        try:
+            head_response = s3.head_object(Bucket=bucket, Key=key)
+            uploaded_by = head_response.get("Metadata", {}).get("uploaded_by", "unknown")
+        except Exception as e:
+            print(f"Failed to fetch metadata: {e}")
+            uploaded_by = "unknown"
 
         dynamo_item = {
-            "file_id": file_id,
-            "file_name": file_name,
-            "file_type": file_type,
-            "s3_url": s3_url,
+            "file_id": str(uuid.uuid4()),
+            "file_name": key,
+            "file_type": "audio",
+            "s3_url": f"s3://{bucket}/{key}",
             "tags": tags,
-            "upload_time": upload_time,
-            "uploaded_by": uploaded_by
+            "upload_time": datetime.utcnow().isoformat(),
+            "uploaded_by": uploaded_by,
+            "thumbnail_url": ""  # Blank for now
         }
 
         table = dynamodb.Table(TABLE_NAME)
