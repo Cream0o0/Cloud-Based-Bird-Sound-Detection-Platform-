@@ -80,6 +80,8 @@
 import React, { useState } from "react";
 import { uploadBase64 } from "../utils/api";
 import { useAuth } from "react-oidc-context";
+import awsConfig from "../aws-config";
+
 
 
 export default function UploadPage() {
@@ -95,29 +97,85 @@ export default function UploadPage() {
     setError("");
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setError("");
+  //   setMessage("");
+
+  //   if (!selectedFiles.length) {
+  //     setError("Please select at least one file.");
+  //     return;
+  //   }
+
+  //   try {
+  //     for (const file of selectedFiles) {
+  //       const base64 = await convertToBase64(file);
+  //       const fileType = file.type.split("/")[0]; // e.g. "image"
+  //       const fileName = `images/${file.name}`;
+  //       const uploadedBy = auth.user?.profile?.email || "anonymous@unknown.com";
+
+
+  //       const res = await uploadBase64(base64, fileName, fileType, uploadedBy);
+  //       console.log("Upload response:", res);
+  //     }
+
+  //     setMessage(`Successfully uploaded ${selectedFiles.length} file(s)!`);
+  //     setSelectedFiles([]);
+  //     e.target.reset();
+  //   } catch (err) {
+  //     console.error(err);
+  //     setError("Upload failed: " + (err.message || "Unknown error"));
+  //   }
+  // };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setMessage("");
-
+  
     if (!selectedFiles.length) {
       setError("Please select at least one file.");
       return;
     }
-
+  
     try {
       for (const file of selectedFiles) {
-        const base64 = await convertToBase64(file);
-        const fileType = file.type.split("/")[0]; // e.g. "image"
-        const fileName = `images/${file.name}`;
+        const fileType = file.type.split("/")[0]; // image or video
+        const fileName = file.name;
         const uploadedBy = auth.user?.profile?.email || "anonymous@unknown.com";
-
-
-        const res = await uploadBase64(base64, fileName, fileType, uploadedBy);
-        console.log("Upload response:", res);
+  
+        if (fileType === "image") {
+          // Upload image using base64 flow
+          const base64 = await convertToBase64(file);
+          await uploadBase64(base64, `images/${fileName}`, fileType, uploadedBy);
+          console.log("Image uploaded via base64:", fileName);
+        } else if (fileType === "video") {
+          // Upload video using presigned URL flow
+          const params = new URLSearchParams({
+            fileName: `videos/${fileName}`,
+            contentType: file.type,
+            uploadedBy: uploadedBy
+          });
+  
+          const resp = await fetch(`${awsConfig.apiBaseUrl}/GeneratePresignedUrl?${params}`);
+          const data = await resp.json();
+          const { uploadUrl } = data;
+  
+          await fetch(uploadUrl, {
+            method: "PUT",
+            headers: {
+              "Content-Type": file.type
+            },
+            body: file
+          });
+  
+          console.log("Video uploaded via presigned URL:", fileName);
+        } else {
+          console.warn("Unsupported file type:", file.type);
+        }
       }
-
-      setMessage(`Successfully uploaded ${selectedFiles.length} file(s)!`);
+  
+      setMessage(`Successfully uploaded ${selectedFiles.length} file(s).`);
       setSelectedFiles([]);
       e.target.reset();
     } catch (err) {
@@ -125,6 +183,7 @@ export default function UploadPage() {
       setError("Upload failed: " + (err.message || "Unknown error"));
     }
   };
+  
 
   const convertToBase64 = (file) => {
     return new Promise((resolve, reject) => {
@@ -146,7 +205,7 @@ export default function UploadPage() {
           <input
             type="file"
             multiple
-            accept="image/*"
+            accept="image/*,video/*"
             onChange={handleFileChange}
           />
         </div>
