@@ -795,10 +795,10 @@
 //   );
 // }
 
-
 import React, { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import awsConfig from "../aws-config";
+import Navbar from "./Navbar"; 
 
 export default function VoiceDetectPage() {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -827,14 +827,13 @@ export default function VoiceDetectPage() {
 
     try {
       const uploadedBy = auth.user?.profile?.email || "anonymous@unknown.com";
-      const fileName = `audio/${selectedFile.name}`; // ✅ no email
+      const fileName = `audio/${selectedFile.name}`;
       const params = new URLSearchParams({
         fileName,
         contentType: selectedFile.type,
         uploadedBy,
       });
 
-      // Step 1: Get presigned URL
       const resp = await fetch(`${awsConfig.apiBaseUrl}/GeneratePresignedUrl?${params}`);
       const data = await resp.json();
       const { uploadUrl, s3Key } = data;
@@ -843,7 +842,6 @@ export default function VoiceDetectPage() {
         throw new Error("Invalid presigned URL response");
       }
 
-      // Step 2: Upload file
       await fetch(uploadUrl, {
         method: "PUT",
         headers: {
@@ -856,10 +854,9 @@ export default function VoiceDetectPage() {
       setS3Key(s3Key);
       setResult("✅ File uploaded! Detecting bird species...");
 
-      // Step 3: Wait then fetch detection result
       setTimeout(() => {
         checkDetectionResult(s3Key);
-      }, 6000); // ⏱️ wait 6 seconds
+      }, 6000);
     } catch (err) {
       console.error(err);
       setError("Upload failed: " + (err.message || "Unknown error"));
@@ -883,30 +880,32 @@ export default function VoiceDetectPage() {
   };
 
   return (
-    <div style={{ maxWidth: 500, margin: "50px auto" }}>
-      <h2>Bird Voice Detection</h2>
+    <>
+      <Navbar /> {/* ✅ Show navbar on this page */}
+      <div style={{ maxWidth: 500, margin: "50px auto" }}>
+        <h2>Bird Voice Detection</h2>
 
-      <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 20 }}>
-          <input type="file" accept="audio/*" onChange={handleFileChange} />
-        </div>
-        <button type="submit" style={{ width: "100%" }}>
-          Submit Voice
-        </button>
-      </form>
+        <form onSubmit={handleSubmit}>
+          <div style={{ marginBottom: 20 }}>
+            <input type="file" accept="audio/*" onChange={handleFileChange} />
+          </div>
+          <button type="submit" style={{ width: "100%" }}>
+            Submit Voice
+          </button>
+        </form>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {result && (
-        <div style={{ color: "green", marginTop: 15 }}>
-          <p>{result}</p>
-          {s3Key && (
-            <p style={{ fontSize: 12, color: "#555" }}>
-              S3 Key: <code>{s3Key}</code>
-            </p>
-          )}
-        </div>
-      )}
-    </div>
+        {error && <p style={{ color: "red" }}>{error}</p>}
+        {result && (
+          <div style={{ color: "green", marginTop: 15 }}>
+            <p>{result}</p>
+            {s3Key && (
+              <p style={{ fontSize: 12, color: "#555" }}>
+                S3 Key: <code>{s3Key}</code>
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }
-

@@ -83,6 +83,9 @@ export default function Home() {
            <Link to="/voice-detect">Submit Voice File</Link>
         </li>
         <li style={{ margin: 10 }}>
+          <Link to="/list-files">View All Files</Link>
+        </li>
+        <li style={{ margin: 10 }}>
           <Link to="/fullimage">View Full Image (manual)</Link>
           <br />
           <small>(You’ll need to pass a `?thumbnailURL=` query param.)</small>

@@ -226,6 +226,7 @@ import DeleteFilesPage from "./components/DeleteFilesPage";
 import SubscribePage from "./components/SubscribePage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import VoiceDetectPage from "./components/VoiceDetectPage";
+import ListAllFilesPage from "./components/ListAllFilesPage";
 
 
 export default function App() {
@@ -244,6 +245,7 @@ export default function App() {
         <Route path="/delete-files" element={<ProtectedRoute><DeleteFilesPage /></ProtectedRoute>} />
         <Route path="/subscribe" element={<ProtectedRoute><SubscribePage /></ProtectedRoute>} />
         <Route path="/voice-detect" element={<VoiceDetectPage />} />
+        <Route path="/list-files" element={<ListAllFilesPage />} />
 
 
         {/* Fallback */}
