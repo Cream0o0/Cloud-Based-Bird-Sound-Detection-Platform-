@@ -225,6 +225,8 @@ import ModifyTagsPage from "./components/ModifyTagsPage";
 import DeleteFilesPage from "./components/DeleteFilesPage";
 import SubscribePage from "./components/SubscribePage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import VoiceDetectPage from "./components/VoiceDetectPage";
+
 
 export default function App() {
   return (
@@ -241,6 +243,8 @@ export default function App() {
         <Route path="/modify-tags" element={<ProtectedRoute><ModifyTagsPage /></ProtectedRoute>} />
         <Route path="/delete-files" element={<ProtectedRoute><DeleteFilesPage /></ProtectedRoute>} />
         <Route path="/subscribe" element={<ProtectedRoute><SubscribePage /></ProtectedRoute>} />
+        <Route path="/voice-detect" element={<VoiceDetectPage />} />
+
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

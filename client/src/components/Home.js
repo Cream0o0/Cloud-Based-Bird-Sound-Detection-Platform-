@@ -80,6 +80,9 @@ export default function Home() {
           <Link to="/subscribe">Subscribe to a Tag</Link>
         </li>
         <li style={{ margin: 10 }}>
+           <Link to="/voice-detect">Submit Voice File</Link>
+        </li>
+        <li style={{ margin: 10 }}>
           <Link to="/fullimage">View Full Image (manual)</Link>
           <br />
           <small>(You’ll need to pass a `?thumbnailURL=` query param.)</small>
