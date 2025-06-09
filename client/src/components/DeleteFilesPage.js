@@ -54,15 +54,15 @@ export default function DeleteFilesPage() {
 
       <form onSubmit={handleSubmit}>
         <div style={{ marginBottom: 15 }}>
-          <label>Image URLs (comma‐separated):</label>
-          <textarea
-            rows={3}
-            value={urlsText}
-            onChange={(e) => setUrlsText(e.target.value)}
-            placeholder="https://... , https://..."
-            style={{ width: "100%", marginTop: 5 }}
-            required
-          />
+        <label>File IDs (comma‐separated):</label>
+        <textarea
+          rows={3}
+          value={urlsText}
+          onChange={(e) => setUrlsText(e.target.value)}
+          placeholder="e5e62981-dceb-47d5-aa90-69cfd304bad1, ..."
+          style={{ width: "100%", marginTop: 5 }}
+          required
+        />
         </div>
 
         <button type="submit" style={{ width: "100%" }}>

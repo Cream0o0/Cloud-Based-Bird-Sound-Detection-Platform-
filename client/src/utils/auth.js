@@ -35,3 +35,30 @@
 //     session.getIdToken().getJwtToken()
 //   );
 // }
+
+
+  
+// TEMP fallback while Cognito is not ready
+
+// export async function getCurrentUserToken() {
+//     // Return a fake token string so fetch doesn't break
+//     return "FAKE-TOKEN-FOR-TESTING";
+//   }
+  
+
+export async function getCurrentUserToken() {
+    return "FAKE-TOKEN";
+  }
+  
+  export async function signIn(username, password) {
+    // Simulate success login after 500ms
+    console.log("Fake signIn:", username, password);
+    return new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  
+  export async function signUp(username, password, attributes) {
+    // Simulate success signup after 500ms
+    console.log("Fake signUp:", username, password, attributes);
+    return new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  

@@ -5,6 +5,9 @@ npm install
 npm start
 (install Node.js first if cannot run)
 
+cd build
+zip -r ../my-react-app.zip ./*
+
 # MBB
 
 
