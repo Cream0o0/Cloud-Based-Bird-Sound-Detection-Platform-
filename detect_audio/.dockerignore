@@ -1,0 +1,28 @@
+# Ignore Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Ignore test files
+run_test.py
+test_event.json
+
+# Ignore local config or OS files
+*.DS_Store
+.env
+.env.*
+
+# Ignore editor/IDE files
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Ignore Git-related files
+.git
+.gitignore
+
+# Ignore macOS trash
+.Trashes

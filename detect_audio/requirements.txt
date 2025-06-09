@@ -1,0 +1,5 @@
+boto3==1.34.81
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.12.1
+tflite-runtime==2.13.0
