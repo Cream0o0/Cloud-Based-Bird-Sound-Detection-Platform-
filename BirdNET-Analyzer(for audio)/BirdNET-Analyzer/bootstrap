@@ -1,7 +1,0 @@
-# #!/bin/bash
-# exec 2>&1
-# exec python detect_audio.py
-
-#!/bin/sh
-echo "Hello from bootstrap"
-python3 test_handler.py
