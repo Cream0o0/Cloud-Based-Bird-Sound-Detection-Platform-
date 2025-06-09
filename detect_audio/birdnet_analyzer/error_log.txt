@@ -1,0 +1,21 @@
+[2025-06-08 00:33:44]
+Traceback (most recent call last):
+  File "C:\Users\thari\Cloud\Assignment-3\mbb\BirdNET-Analyzer(for audio)\BirdNET-Analyzer\birdnet_analyzer\model.py", line 24, in <module>
+    import tflite_runtime.interpreter as tflite  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tflite_runtime'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\thari\Cloud\Assignment-3\mbb\BirdNET-Analyzer(for audio)\BirdNET-Analyzer\birdnet_analyzer\gui\utils.py", line 68, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\thari\Cloud\Assignment-3\mbb\BirdNET-Analyzer(for audio)\BirdNET-Analyzer\birdnet_analyzer\gui\single_file.py", line 37, in run_single_file_analysis
+    from birdnet_analyzer.gui.analysis import run_analysis
+  File "C:\Users\thari\Cloud\Assignment-3\mbb\BirdNET-Analyzer(for audio)\BirdNET-Analyzer\birdnet_analyzer\gui\analysis.py", line 10, in <module>
+    import birdnet_analyzer.model as model
+  File "C:\Users\thari\Cloud\Assignment-3\mbb\BirdNET-Analyzer(for audio)\BirdNET-Analyzer\birdnet_analyzer\model.py", line 26, in <module>
+    from tensorflow import lite as tflite
+ModuleNotFoundError: No module named 'tensorflow'
+
