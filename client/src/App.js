@@ -220,10 +220,10 @@ import LandingPage from "./components/LandingPage";
 import Home from "./components/Home";
 import UploadPage from "./components/UploadPage";
 import SearchPage from "./components/SearchPage";
-import FullImagePage from "./components/FullImagePage";
+// import FullImagePage from "./components/FullImagePage";
 import ModifyTagsPage from "./components/ModifyTagsPage";
 import DeleteFilesPage from "./components/DeleteFilesPage";
-import SubscribePage from "./components/SubscribePage";
+// import SubscribePage from "./components/SubscribePage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import VoiceDetectPage from "./components/VoiceDetectPage";
 import ListAllFilesPage from "./components/ListAllFilesPage";
@@ -240,10 +240,10 @@ export default function App() {
         <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
         <Route path="/upload" element={<ProtectedRoute><UploadPage /></ProtectedRoute>} />
         <Route path="/search" element={<ProtectedRoute><SearchPage /></ProtectedRoute>} />
-        <Route path="/fullimage" element={<ProtectedRoute><FullImagePage /></ProtectedRoute>} />
+        {/* <Route path="/fullimage" element={<ProtectedRoute><FullImagePage /></ProtectedRoute>} /> */}
         <Route path="/modify-tags" element={<ProtectedRoute><ModifyTagsPage /></ProtectedRoute>} />
         <Route path="/delete-files" element={<ProtectedRoute><DeleteFilesPage /></ProtectedRoute>} />
-        <Route path="/subscribe" element={<ProtectedRoute><SubscribePage /></ProtectedRoute>} />
+        {/* <Route path="/subscribe" element={<ProtectedRoute><SubscribePage /></ProtectedRoute>} /> */}
         <Route path="/voice-detect" element={<VoiceDetectPage />} />
         <Route path="/list-files" element={<ListAllFilesPage />} />
 

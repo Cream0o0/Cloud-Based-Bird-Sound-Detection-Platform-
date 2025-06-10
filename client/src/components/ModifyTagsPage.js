@@ -117,13 +117,107 @@
 
 
 
+// import React, { useState } from "react";
+// import { modifyTags } from "../utils/api";
+
+// export default function ModifyTagsPage() {
+//   const [idsText, setIdsText] = useState("");
+//   const [tag, setTag] = useState("");
+//   const [action, setAction] = useState("add"); // "add" or "remove"
+//   const [message, setMessage] = useState("");
+//   const [error, setError] = useState("");
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     setError("");
+//     setMessage("");
+
+//     const fileIds = idsText
+//       .split(",")
+//       .map((id) => id.trim())
+//       .filter((id) => id !== "");
+
+//     const cleanTag = tag.trim();
+
+//     if (!fileIds.length) {
+//       setError("Enter at least one file ID.");
+//       return;
+//     }
+//     if (!cleanTag) {
+//       setError("Enter a tag.");
+//       return;
+//     }
+
+//     try {
+//       await modifyTags(fileIds, action, cleanTag);
+//       setMessage(`Successfully ${action}ed tag "${cleanTag}" for ${fileIds.length} file(s).`);
+//       setIdsText("");
+//       setTag("");
+//     } catch (err) {
+//       setError(err.message || "Failed to modify tags.");
+//     }
+//   };
+
+//   return (
+//     <div style={{ maxWidth: 600, margin: "50px auto", fontFamily: "Segoe UI, sans-serif" }}>
+//       <h2>Modify Tags</h2>
+
+//       {error && <p style={{ color: "red" }}>{error}</p>}
+//       {message && <p style={{ color: "green" }}>{message}</p>}
+
+//       <form onSubmit={handleSubmit}>
+//         <div style={{ marginBottom: 15 }}>
+//           <label>File IDs (comma‐separated):</label>
+//           <textarea
+//             rows={3}
+//             value={idsText}
+//             onChange={(e) => setIdsText(e.target.value)}
+//             placeholder="b123..., 4567..., etc."
+//             style={{ width: "100%", marginTop: 5 }}
+//             required
+//           />
+//         </div>
+
+//         <div style={{ marginBottom: 15 }}>
+//           <label>Tag:</label>
+//           <input
+//             type="text"
+//             value={tag}
+//             onChange={(e) => setTag(e.target.value)}
+//             placeholder="e.g., Kingfisher"
+//             style={{ width: "100%", marginTop: 5 }}
+//             required
+//           />
+//         </div>
+
+//         <div style={{ marginBottom: 20 }}>
+//           <label>Action:</label>
+//           <select
+//             value={action}
+//             onChange={(e) => setAction(e.target.value)}
+//             style={{ marginLeft: 10 }}
+//           >
+//             <option value="add">Add Tag</option>
+//             <option value="remove">Remove Tag</option>
+//           </select>
+//         </div>
+
+//         <button type="submit" style={{ width: "100%", padding: 10 }}>
+//           Submit
+//         </button>
+//       </form>
+//     </div>
+//   );
+// }
+
+
 import React, { useState } from "react";
 import { modifyTags } from "../utils/api";
 
 export default function ModifyTagsPage() {
   const [idsText, setIdsText] = useState("");
   const [tag, setTag] = useState("");
-  const [action, setAction] = useState("add"); // "add" or "remove"
+  const [action, setAction] = useState("add");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -160,52 +254,83 @@ export default function ModifyTagsPage() {
 
   return (
     <div style={{ maxWidth: 600, margin: "50px auto", fontFamily: "Segoe UI, sans-serif" }}>
-      <h2>Modify Tags</h2>
+      <h2 style={{ fontSize: "1.8rem", marginBottom: 20 }}>Modify Tags</h2>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      {message && <p style={{ color: "green" }}>{message}</p>}
+      {error && <p style={{ color: "red", marginBottom: 10 }}>{error}</p>}
+      {message && <p style={{ color: "green", marginBottom: 10 }}>{message}</p>}
 
       <form onSubmit={handleSubmit}>
-        <div style={{ marginBottom: 15 }}>
+        <div style={{ marginBottom: 20 }}>
           <label>File IDs (comma‐separated):</label>
           <textarea
             rows={3}
             value={idsText}
             onChange={(e) => setIdsText(e.target.value)}
             placeholder="b123..., 4567..., etc."
-            style={{ width: "100%", marginTop: 5 }}
+            style={{
+              width: "100%",
+              marginTop: 5,
+              padding: 10,
+              borderRadius: 6,
+              border: "1px solid #ccc"
+            }}
             required
           />
         </div>
 
-        <div style={{ marginBottom: 15 }}>
+        <div style={{ marginBottom: 20 }}>
           <label>Tag:</label>
           <input
             type="text"
             value={tag}
             onChange={(e) => setTag(e.target.value)}
             placeholder="e.g., Kingfisher"
-            style={{ width: "100%", marginTop: 5 }}
+            style={{
+              width: "100%",
+              marginTop: 5,
+              padding: 10,
+              borderRadius: 6,
+              border: "1px solid #ccc"
+            }}
             required
           />
         </div>
 
-        <div style={{ marginBottom: 20 }}>
+        <div style={{ marginBottom: 25 }}>
           <label>Action:</label>
           <select
             value={action}
             onChange={(e) => setAction(e.target.value)}
-            style={{ marginLeft: 10 }}
+            style={{
+              marginLeft: 10,
+              padding: 8,
+              borderRadius: 6,
+              border: "1px solid #ccc"
+            }}
           >
             <option value="add">Add Tag</option>
             <option value="remove">Remove Tag</option>
           </select>
         </div>
 
-        <button type="submit" style={{ width: "100%", padding: 10 }}>
+        <button
+          type="submit"
+          style={{
+            width: "100%",
+            backgroundColor: "#2980b9",
+            color: "white",
+            padding: "12px",
+            fontSize: "1rem",
+            borderRadius: 8,
+            border: "none",
+            cursor: "pointer",
+            fontWeight: "bold"
+          }}
+        >
           Submit
         </button>
       </form>
     </div>
   );
 }
+
